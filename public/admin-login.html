@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Fadhli Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 2rem; }
+        .login-card { max-width: 420px; width: 100%; padding: 2rem; border-radius: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 80px rgba(0,0,0,0.08); }
+        .login-title { margin-bottom: 1rem; }
+        .login-description { color: var(--text-muted); margin-bottom: 1.75rem; }
+        .login-footer { margin-top: 1.75rem; font-size: 0.9rem; color: var(--text-muted); }
+        .login-btn { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="login-card glass-card">
+        <h2 class="step-title login-title">Login Admin</h2>
+        <p class="login-description">Masukkan password admin untuk membuka dashboard pengaturan harga dan transaksi.</p>
+
+        <div class="form-group">
+            <label for="admin-password">Password Admin</label>
+            <div class="input-glow-wrapper">
+                <input type="password" id="admin-password" placeholder="Password" autocomplete="current-password" />
+            </div>
+        </div>
+
+        <button id="login-btn" class="action-btn login-btn">Masuk</button>
+        <div id="login-message" style="margin-top:1rem; font-size:0.95rem; min-height:1.3rem;"></div>
+        <div style="margin-top:0.75rem; padding: 1rem; border-radius: 16px; background: rgba(255, 193, 7, 0.12); border: 1px solid rgba(255, 193, 7, 0.25); color: #f0b429; font-size: 0.92rem; line-height: 1.4;">
+            Untuk keamanan, sistem akan memblokir percobaan login setelah beberapa kegagalan berturut-turut. Jika terkunci, tunggu beberapa menit sebelum mencoba lagi.
+        </div>
+
+        <p class="login-footer">Jika Anda lupa password, silakan ganti nilai password di database atau hubungi pengelola sistem.</p>
+    </div>
+
+    <script>
+        document.getElementById('login-btn').addEventListener('click', async () => {
+            const passwordInput = document.getElementById('admin-password');
+            const message = document.getElementById('login-message');
+            const password = passwordInput.value.trim();
+
+            if (!password) {
+                message.textContent = 'Masukkan password terlebih dahulu.';
+                message.style.color = 'var(--danger)';
+                return;
+            }
+
+            document.getElementById('login-btn').disabled = true;
+            document.getElementById('login-btn').textContent = 'Memeriksa...';
+            message.textContent = '';
+
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    window.location.href = '/admin.html';
+                } else if (response.status === 429) {
+                    message.textContent = data.error || 'Terlalu banyak percobaan login. Coba lagi nanti.';
+                    message.style.color = 'var(--danger)';
+                } else {
+                    message.textContent = data.error || 'Password salah.';
+                    message.style.color = 'var(--danger)';
+                }
+            } catch (error) {
+                message.textContent = 'Gagal terhubung ke server.';
+                message.style.color = 'var(--danger)';
+            } finally {
+                document.getElementById('login-btn').disabled = false;
+                document.getElementById('login-btn').textContent = 'Masuk';
+            }
+        });
+
+        document.getElementById('admin-password').addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                document.getElementById('login-btn').click();
+            }
+        });
+    </script>
+</body>
+</html>

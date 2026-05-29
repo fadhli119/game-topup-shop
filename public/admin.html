@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - KiosGame</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo-container">
+                <span class="logo-icon">🎮</span>
+                <span>KiosGame</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Toko</a>
+                <a href="status.html" class="nav-link">Cek Transaksi</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Dashboard Title -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 class="section-title" style="margin-bottom: 0;"><span class="icon-trend"></span> Dashboard Admin</h2>
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+                <button class="nav-btn" id="refresh-btn" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass);">
+                    Segarkan Data
+                </button>
+                <button class="nav-btn" id="logout-btn" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255, 0, 0, 0.18); color: #ff6b6b;">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Admin Statistics Grid -->
+        <div class="admin-stats-grid">
+            
+            <div class="glass-card admin-stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Total Pendapatan</span>
+                    <span class="stat-value" id="stat-revenue">Rp 0</span>
+                </div>
+                <span class="stat-icon revenue">💰</span>
+            </div>
+
+            <div class="glass-card admin-stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Sukses</span>
+                    <span class="stat-value" id="stat-success">0</span>
+                </div>
+                <span class="stat-icon success">🟢</span>
+            </div>
+
+            <div class="glass-card admin-stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Pending</span>
+                    <span class="stat-value" id="stat-pending">0</span>
+                </div>
+                <span class="stat-icon pending">🟡</span>
+            </div>
+
+            <div class="glass-card admin-stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Gagal</span>
+                    <span class="stat-value" id="stat-failed">0</span>
+                </div>
+                <span class="stat-icon failed">🔴</span>
+            </div>
+
+        </div>
+
+        <!-- Transaction Management Table -->
+        <div class="glass-card">
+            <h3 class="step-title" style="margin-bottom: 1rem;"><span class="icon-user"></span> Kelola Semua Transaksi</h3>
+            
+            <div class="form-group" style="max-width: 350px; margin-bottom: 1.5rem;">
+                <div class="input-glow-wrapper">
+                    <input type="text" id="admin-search-input" placeholder="Cari berdasarkan Invoice / User ID...">
+                </div>
+            </div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Invoice ID</th>
+                            <th>Game</th>
+                            <th>Target Akun</th>
+                            <th>Nominal Item</th>
+                            <th>Harga</th>
+                            <th>WhatsApp</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-transactions-table-body">
+                        <!-- Loaded dynamically by JS -->
+                        <tr>
+                            <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                Memuat data transaksi...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="glass-card" style="margin-top: 2rem;">
+            <h3 class="step-title" style="margin-bottom: 1rem;"><span class="icon-settings"></span> Pengaturan Harga Top Up</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Ubah harga dan harga asli untuk item top up. Perubahan disimpan ke database sehingga lebih mudah disetup.</p>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Game</th>
+                            <th>Item</th>
+                            <th>Harga</th>
+                            <th>Harga Asli</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-settings-table-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                Memuat pengaturan harga...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="glass-card" style="margin-top: 2rem;">
+        <h3 class="step-title" style="margin-bottom: 1rem;"><span class="icon-lock"></span> Pengaturan Keamanan</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Ganti password admin untuk menjaga keamanan akses dashboard.</p>
+        <div class="form-group">
+            <label for="current-password">admin123</label>
+            <div class="input-glow-wrapper">
+                <input type="password" id="current-password" placeholder="Password lama" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="new-password">FHNM#1907</label>
+            <div class="input-glow-wrapper">
+                <input type="password" id="new-password" placeholder="Password baru" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="confirm-password">FHNM#1907</label>
+            <div class="input-glow-wrapper">
+                <input type="password" id="confirm-password" placeholder="Ulangi password baru" />
+            </div>
+        </div>
+        <button id="change-password-btn" class="action-btn" style="width:100%;">Ganti Password</button>
+        <div id="change-password-message" style="margin-top:1rem; font-size:0.95rem; min-height:1.3rem;"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span>Fadhli Store</span> - Platform Top Up Terbaik</div>
+            <p>&copy; 2026 Fadhli Store. Hak cipta dilindungi undang-undang. Sistem pembayaran 100% aman dan terenkripsi.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/admin.js"></script>
+</body>
+</html>

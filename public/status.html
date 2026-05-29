@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Transaksi - KiosGame</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo-container">
+                <span class="logo-icon">🎮</span>
+                <span>KiosGame</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Toko</a>
+                <a href="status.html" class="nav-link active">Cek Transaksi</a>
+                <a href="admin.html" class="nav-btn">Admin Panel</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Status Search Section -->
+        <div class="glass-card status-search-card">
+            <h2 class="section-title"><span class="icon-search"></span> Lacak Transaksi</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+                Masukkan ID Invoice Anda untuk mengecek status pembayaran dan pengiriman top up game Anda secara real-time.
+            </p>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label for="invoice-search-input">Nomor Invoice / Kode Pesanan</label>
+                <div class="input-glow-wrapper">
+                    <input type="text" id="invoice-search-input" placeholder="Contoh: INV-20260528-1234">
+                </div>
+            </div>
+            
+            <button class="action-btn" id="search-btn">
+                Cari Transaksi
+            </button>
+        </div>
+
+        <!-- Status Result Section -->
+        <div id="status-result-card" class="glass-card status-result-card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-glass); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                <h3 class="step-title" id="res-invoice-id">INV-00000000-0000</h3>
+                <span id="res-status-badge" class="status-badge pending">Pending</span>
+            </div>
+            
+            <table class="summary-table">
+                <tr>
+                    <td>Game</td>
+                    <td id="res-game">-</td>
+                </tr>
+                <tr>
+                    <td>Item Top Up</td>
+                    <td id="res-item">-</td>
+                </tr>
+                <tr>
+                    <td>User ID / Zone ID</td>
+                    <td id="res-account">-</td>
+                </tr>
+                <tr>
+                    <td>Metode Pembayaran</td>
+                    <td id="res-payment">-</td>
+                </tr>
+                <tr>
+                    <td>WhatsApp Pelanggan</td>
+                    <td id="res-whatsapp">-</td>
+                </tr>
+                <tr>
+                    <td>Waktu Pemesanan</td>
+                    <td id="res-date">-</td>
+                </tr>
+                <tr id="res-coupon-row" style="display: none; color: var(--success);">
+                    <td id="res-coupon-label">Potongan Kupon</td>
+                    <td id="res-coupon-val">-Rp 0</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Total Tagihan</td>
+                    <td id="res-price">Rp 0</td>
+                </tr>
+            </table>
+
+            <div id="payment-instructions" style="margin-top: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px; border: 1px solid var(--border-glass); font-size: 0.9rem;">
+                <!-- Instructions change based on status -->
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="glass-card status-result-card" style="display: none; border-color: var(--danger); background: rgba(255, 23, 68, 0.05); text-align: center; padding: 2rem;">
+            <span class="icon-cross" style="font-size: 2.5rem; color: var(--danger); display: block; margin-bottom: 1rem;"></span>
+            <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Transaksi Tidak Ditemukan</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Pastikan format kode invoice yang Anda masukkan sudah benar (contoh: <strong>INV-20260528-XXXX</strong>).</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span>KiosGame</span> - Platform Top Up Terbaik</div>
+            <p>&copy; 2026 KiosGame. Hak cipta dilindungi undang-undang. Sistem pembayaran 100% aman dan terenkripsi.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/status.js"></script>
+</body>
+</html>

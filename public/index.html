@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fadhli Store - Top Up Game Online Termurah & Tercepat</title>
+    <meta name="description" content="Top up game favoritmu seperti Mobile Legends, Free Fire, PUBG Mobile secara instan 24 jam dengan berbagai metode pembayaran aman.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo-container">
+                <span class="logo-icon">🎮</span>
+                <span>Fadhli Store</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">Toko</a>
+                <a href="status.html" class="nav-link">Cek Transaksi</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Banner -->
+        <section class="hero">
+            <span class="hero-tagline">Proses Cepat & Otomatis 24/7</span>
+            <h1>Top Up Game Online <span>Makin Praktis</span></h1>
+            <p>Dapatkan diamond, UC, dan poin game favorit Anda secara instan. Cukup masukkan ID Game, pilih nominal, selesaikan pembayaran, dan produk langsung masuk!</p>
+        </section>
+
+        <!-- Step 1: Select Game -->
+        <section>
+            <h2 class="section-title"><span class="icon-gamepad"></span>1. Pilih Game</h2>
+            <div id="games-grid" class="games-grid">
+                <!-- Loaded dynamically by JS -->
+                <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 2rem;">
+                    Sedang memuat daftar game...
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Up Checkout Wizards -->
+        <div id="checkout-section" class="checkout-section" style="display: none;">
+            
+            <div class="checkout-form-flow">
+                
+                <!-- Step 2: Account ID -->
+                <div class="glass-card step-card">
+                    <div class="step-header">
+                        <span class="step-number">2</span>
+                        <h3 class="step-title" id="step-id-title">Masukkan User ID</h3>
+                    </div>
+                    
+                    <div class="form-group-row">
+                        <div class="form-group" id="user-id-container">
+                            <label for="user-id" id="user-id-label">User ID</label>
+                            <div class="input-glow-wrapper">
+                                <input type="text" id="user-id" placeholder="Masukkan User ID" required>
+                            </div>
+                        </div>
+                        <div class="form-group" id="zone-id-container">
+                            <label for="zone-id" id="zone-id-label">Zone ID</label>
+                            <div class="input-glow-wrapper">
+                                <input type="text" id="zone-id" placeholder="Masukkan Zone ID">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Select Nominal -->
+                <div class="glass-card step-card">
+                    <div class="step-header">
+                        <span class="step-number">3</span>
+                        <h3 class="step-title">Pilih Nominal</h3>
+                    </div>
+                    <div id="nominals-grid" class="nominals-grid">
+                        <!-- Loaded dynamically by JS -->
+                        <div style="grid-column: 1/-1; color: var(--text-muted);">
+                            Pilih game terlebih dahulu untuk melihat item top up.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Payment Method -->
+                <div class="glass-card step-card">
+                    <div class="step-header">
+                        <span class="step-number">4</span>
+                        <h3 class="step-title">Metode Pembayaran</h3>
+                    </div>
+                    <div id="payments-grid" class="payments-grid">
+                        <!-- E-Wallet -->
+                        <div class="payment-item" data-method="gopay">
+                            <div class="payment-logo-container">
+                                <span class="payment-logo-text">GOPAY</span>
+                            </div>
+                            <div class="payment-details">
+                                <span class="payment-name">GoPay</span>
+                                <span class="payment-fee">Biaya: Rp 0</span>
+                            </div>
+                        </div>
+                        <div class="payment-item" data-method="dana">
+                            <div class="payment-logo-container">
+                                <span class="payment-logo-text" style="color: #007aff;">DANA</span>
+                            </div>
+                            <div class="payment-details">
+                                <span class="payment-name">DANA</span>
+                                <span class="payment-fee">Biaya: Rp 0</span>
+                            </div>
+                        </div>
+                        <div class="payment-item" data-method="ovo">
+                            <div class="payment-logo-container">
+                                <span class="payment-logo-text" style="color: #4f2d7f;">OVO</span>
+                            </div>
+                            <div class="payment-details">
+                                <span class="payment-name">OVO</span>
+                                <span class="payment-fee">Biaya: Rp 0</span>
+                            </div>
+                        </div>
+                        <!-- Bank -->
+                        <div class="payment-item" data-method="bca">
+                            <div class="payment-logo-container">
+                                <span class="payment-logo-text">BCA VA</span>
+                            </div>
+                            <div class="payment-details">
+                                <span class="payment-name">BCA Transfer</span>
+                                <span class="payment-fee">Biaya: Rp 1.000</span>
+                            </div>
+                        </div>
+                        <div class="payment-item" data-method="mandiri">
+                            <div class="payment-logo-container">
+                                <span class="payment-logo-text">MANDIRI</span>
+                            </div>
+                            <div class="payment-details">
+                                <span class="payment-name">Mandiri VA</span>
+                                <span class="payment-fee">Biaya: Rp 1.000</span>
+                            </div>
+                        </div>
+                        <!-- Retail -->
+                        <div class="payment-item" data-method="alfamart">
+                            <div class="payment-logo-container">
+                                <span class="payment-logo-text" style="color: #e51c23;">ALFA</span>
+                            </div>
+                            <div class="payment-details">
+                                <span class="payment-name">Alfamart</span>
+                                <span class="payment-fee">Biaya: Rp 2.500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Whatsapp Information & Coupon -->
+                <div class="glass-card step-card">
+                    <div class="step-header">
+                        <span class="step-number">5</span>
+                        <h3 class="step-title">Kontak & Kupon</h3>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                        <label for="whatsapp-number">No. WhatsApp (Untuk Pengiriman Bukti)</label>
+                        <div class="input-glow-wrapper">
+                            <input type="tel" id="whatsapp-number" placeholder="Contoh: 08123456789" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="coupon-code">Kode Kupon / Promo (Opsional)</label>
+                        <div style="display: flex; gap: 0.5rem; width: 100%;">
+                            <div class="input-glow-wrapper" style="flex: 1;">
+                                <input type="text" id="coupon-code" placeholder="Contoh: FH19" style="text-transform: uppercase;">
+                            </div>
+                            <button type="button" class="nav-btn" id="apply-coupon-btn" style="padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.9rem; flex-shrink: 0; box-shadow: none;">Terapkan</button>
+                        </div>
+                        <span id="coupon-message" style="font-size: 0.8rem; font-weight: 600; display: block; margin-top: 0.25rem;"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="summary-sidebar">
+                <div class="glass-card summary-container">
+                    <h3 class="step-title" style="border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;"><span class="icon-shield"></span>Detail Pembelian</h3>
+                    
+                    <table class="summary-table">
+                        <tr>
+                            <td>Game</td>
+                            <td id="summary-game">-</td>
+                        </tr>
+                        <tr>
+                            <td>Item</td>
+                            <td id="summary-item">-</td>
+                        </tr>
+                        <tr>
+                            <td>User ID</td>
+                            <td id="summary-userid">-</td>
+                        </tr>
+                        <tr>
+                            <td>Pembayaran</td>
+                            <td id="summary-payment">-</td>
+                        </tr>
+                        <tr>
+                            <td>Biaya Admin</td>
+                            <td id="summary-fee">Rp 0</td>
+                        </tr>
+                        <tr id="summary-coupon-row" style="display: none; color: var(--success);">
+                            <td>Potongan Kupon</td>
+                            <td id="summary-coupon">-Rp 0</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>Total Bayar</td>
+                            <td id="summary-total">Rp 0</td>
+                        </tr>
+                    </table>
+
+                    <button class="action-btn" id="submit-btn" disabled>
+                        <span class="icon-cash"></span> Bayar Sekarang
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Checkout Modal Dialog -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">Konfirmasi Pembayaran</span>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            
+            <div id="modal-body-content">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span>Fadhli Store</span> - Platform Top Up Terbaik</div>
+            <p>&copy; 2026 Fadhli Store. Hak cipta dilindungi undang-undang. Sistem pembayaran 100% aman dan terenkripsi.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
